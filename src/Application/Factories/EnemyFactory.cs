@@ -7,14 +7,14 @@ using FightingGameCLI.Domain.Entitites;
 
 public class EnemyFactory
 {
-  private readonly Dictionary<EnemyType, Func<IEnemy>> _registre = new()
+  private readonly Dictionary<EnemyType, Func<IEnemy>> _enemies = new()
   {
     [EnemyType.Goblin] = () => new Goblin(),
   };
 
   public Enemy Create(EnemyType type)
   {
-    if (!_registre.TryGetValue(type, out var factory))
+    if (!_enemies.TryGetValue(type, out var factory))
       throw new ArgumentException($"Héros inconnu : {type}");
 
 

@@ -2,9 +2,9 @@ namespace FightingGameCLI.Application.States;
 
 public class PlayerTurnState : ICombatState
 {
-
   public void Execute(CombatSession session)
   {
+
     if (!session.Hero.IsAlive)
     {
       session.ChangeState(new DefeatState());

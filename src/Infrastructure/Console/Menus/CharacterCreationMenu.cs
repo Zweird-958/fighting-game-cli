@@ -1,9 +1,8 @@
-using System.ComponentModel;
 using FightingGameCLI.Application.Factories;
 using FightingGameCLI.Domain.Entitites;
 using FightingGameCLI.Domain.Enums;
 
-namespace FightingGameCLI.Application;
+namespace FightingGameCLI.Infrastructure.Menus;
 
 public class CharacterCreationMenu
 {

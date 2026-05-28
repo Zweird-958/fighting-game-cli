@@ -7,7 +7,7 @@ using FightingGameCLI.Domain.Entitites;
 
 public class HeroFactory
 {
-  private readonly Dictionary<HeroClass, Func<IHero>> _registre = new()
+  private readonly Dictionary<HeroClass, Func<IHero>> _heroes = new()
   {
     [HeroClass.Warrior] = () => new Warrior(),
     [HeroClass.Mage] = () => new Mage(),
@@ -16,7 +16,7 @@ public class HeroFactory
 
   public Hero Create(string name, HeroClass type)
   {
-    if (!_registre.TryGetValue(type, out var factory))
+    if (!_heroes.TryGetValue(type, out var factory))
       throw new ArgumentException($"Héros inconnu : {type}");
 
 
