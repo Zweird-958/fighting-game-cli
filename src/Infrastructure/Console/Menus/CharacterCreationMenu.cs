@@ -10,13 +10,14 @@ public class CharacterCreationMenu
   private static readonly HeroClass[] CLASSES = Enum.GetValues<HeroClass>();
   private readonly HeroFactory _heroFactory = new();
 
-  public void CreateCharacter()
+  public Hero CreateCharacter()
   {
     string name = SelectName();
     HeroClass heroClass = SelectClass();
-    Console.WriteLine($"Vous avez choisi : {name} le {heroClass}");
     Hero hero = _heroFactory.Create(name, heroClass);
     Console.WriteLine($"Votre héros a {hero.Health} points de vie et {hero.Class.AttackPoints} de force.");
+
+    return hero;
   }
 
 

@@ -4,11 +4,11 @@ namespace FightingGameCLI.Application.Actions;
 
 public class BasicAttackAction : ICombatAction
 {
-  public bool CanExecute(Hero hero) => true;
+  public bool CanExecute(Character _) => true;
 
-  public void Execute(Hero hero, Enemy target)
+  public void Execute(Character attacker, Character target)
   {
 
-    hero.Attack(target);
+    attacker.Attack(target);
   }
 }

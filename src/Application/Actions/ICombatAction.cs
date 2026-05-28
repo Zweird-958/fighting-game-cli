@@ -4,6 +4,6 @@ namespace FightingGameCLI.Application.Actions;
 
 public interface ICombatAction
 {
-  bool CanExecute(Hero hero);
-  void Execute(Hero hero, Enemy target);
+  bool CanExecute(Character attacker);
+  void Execute(Character attacker, Character target);
 }

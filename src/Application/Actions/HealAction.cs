@@ -5,11 +5,11 @@ namespace FightingGameCLI.Application.Actions;
 
 public class HealAction : ICombatAction
 {
-  public bool CanExecute(Hero hero) => hero.HealCharges > CharacterConstants.MINIMUM_HEAL_CHARGES;
+  public bool CanExecute(Character attacker) => attacker.HealCharges > CharacterConstants.MINIMUM_HEAL_CHARGES;
 
-  public void Execute(Hero hero, Enemy target)
+  public void Execute(Character attacker, Character _)
   {
-    hero.HealCharges--;
-    hero.Heal();
+    attacker.HealCharges -= 1;
+    attacker.Heal();
   }
 }

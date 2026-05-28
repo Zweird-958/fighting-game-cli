@@ -6,9 +6,9 @@ namespace FightingGameCLI.Application.Commands;
 
 public class SpecialSkillCommand : ICommand
 {
-  private readonly ICombatAction _action;
+  private readonly ICombatHeroAction _action;
 
-  public SpecialSkillCommand(ICombatAction action)
+  public SpecialSkillCommand(ICombatHeroAction action)
   {
     _action = action;
   }

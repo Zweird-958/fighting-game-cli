@@ -4,11 +4,11 @@ using FightingGameCLI.Domain.Entitites;
 
 namespace FightingGameCLI.Application.Commands;
 
-public class AttackCommand : ICommand
+public class BasicAttackCommand : ICommand
 {
   private readonly ICombatAction _action;
 
-  public AttackCommand(ICombatAction action)
+  public BasicAttackCommand(ICombatAction action)
   {
     _action = action;
   }
@@ -18,7 +18,15 @@ public class AttackCommand : ICommand
 
   public void Execute(CombatSession ctx)
   {
-    Enemy target = ctx.Enemies.First(e => e.IsAlive);
-    _action.Execute(ctx.Hero, target);
+    Enemy enemy = ctx.Enemies.First(e => e.IsAlive);
+
+    if (ctx.CurrentState is PlayerTurnState)
+    {
+      _action.Execute(ctx.Hero, enemy);
+
+      return;
+    }
+
+    _action.Execute(enemy, ctx.Hero);
   }
 }

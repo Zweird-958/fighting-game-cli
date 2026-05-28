@@ -1,22 +1,19 @@
-using FightingGameCLI.Application;
 using FightingGameCLI.Application.Actions;
+using FightingGameCLI.Application.Commands;
 using FightingGameCLI.Application.States;
 using FightingGameCLI.Domain.Enums;
 
 public class ActionInvoker
 {
-  private readonly Dictionary<PlayerAction, Func<ICombatAction>> _actions = new()
+  private Dictionary<PlayerAction, Func<ICommand>> _commands = new()
   {
-    [PlayerAction.BasicAttack] = () => new BasicAttackAction(),
-    [PlayerAction.ClassSkill] = () => new SpecialSkillAction(),
-    [PlayerAction.Heal] = () => new HealAction(),
+    [PlayerAction.BasicAttack] = () => new BasicAttackCommand(new BasicAttackAction()),
+    [PlayerAction.ClassSkill] = () => new SpecialSkillCommand(new SpecialSkillAction()),
+    [PlayerAction.Heal] = () => new HealCommand(new HealAction()),
   };
 
-  public void Invoke(CombatSession ctx)
+  public void Invoke(CombatSession ctx, PlayerAction action)
   {
-
-    PlayerAction choice = PlayerTurnMenu.SelectAction();
-
-    _actions[choice].Invoke().Execute(ctx.Hero, ctx.Enemies[0]);
+    _commands[action].Invoke().Execute(ctx);
   }
 }

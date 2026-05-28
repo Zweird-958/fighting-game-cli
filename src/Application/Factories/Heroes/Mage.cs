@@ -12,6 +12,7 @@ public class Mage : IHero
 
   public void UseSkill(Enemy target)
   {
+    target.TakeDamage(AttackPoints);
     Console.WriteLine("	Éclair — dégâts magiques fixes + ignore 50 % de l’armure ennemie, cooldown 3 tours");
   }
 }

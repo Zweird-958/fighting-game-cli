@@ -1,17 +1,23 @@
 using FightingGameCLI.Domain.Enums;
 using FightingGameCLI.Domain.ValueObjects;
 
-namespace FightingGameCLI.Application;
+namespace FightingGameCLI.Infrastructure.Menus;
 
 public class PlayerTurnMenu
 {
-
+  private static Dictionary<PlayerAction, string> _actionDescriptions = new()
+  {
+    [PlayerAction.BasicAttack] = "Attaque de base",
+    [PlayerAction.ClassSkill] = "Compétence de classe",
+    [PlayerAction.Heal] = "Se soigner",
+    [PlayerAction.ShowCombatLog] = "Afficher le journal du combat"
+  };
   private static void ListActions()
   {
-    Console.WriteLine("Choisissez une classe :");
+    Console.WriteLine("Choisissez une action :");
     foreach (PlayerAction action in MenuConstants.PLAYER_ACTIONS)
     {
-      Console.WriteLine($"{(int)action}. {action}");
+      Console.WriteLine($"{(int)action}. {_actionDescriptions[action]}");
     }
   }
 

@@ -9,8 +9,16 @@ public class Rogue : IHero
   public int AttackPoints => 12;
   public int SkillCooldown => 2;
 
+  private float CRIT_CHANCE = 0.3F;
+  private float CRIT_MULTIPLIER = 2.0F;
+  private float NORMAL_MULTIPLIER = 1.0F;
+
+  private bool IsCriticalHit() => new Random().NextDouble() < CRIT_CHANCE;
+
   public void UseSkill(Enemy target)
   {
-    Console.WriteLine("30% que l'attaque fasse double dégâts, cooldown 2 tours");
+    float damageMultiplier = IsCriticalHit() ? CRIT_MULTIPLIER : NORMAL_MULTIPLIER;
+
+    target.TakeDamage((int)Math.Round(AttackPoints * damageMultiplier));
   }
 }

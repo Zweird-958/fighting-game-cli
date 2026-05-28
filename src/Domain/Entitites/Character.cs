@@ -24,7 +24,7 @@ public class Character
 
   }
 
-  private void TakeDamage(int damage)
+  public void TakeDamage(int damage)
   {
     Health -= damage;
   }

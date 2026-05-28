@@ -1,4 +1,6 @@
+using FightingGameCLI.Application.Factories;
 using FightingGameCLI.Domain.Entitites;
+using FightingGameCLI.Domain.Enums;
 using FightingGameCLI.Domain.ValueObjects;
 
 namespace FightingGameCLI.Application.States;
@@ -6,6 +8,7 @@ namespace FightingGameCLI.Application.States;
 public class CombatSession
 {
   private readonly List<Enemy> _enemies = [];
+  private readonly EnemyFactory _enemyFactory = new();
 
   public Hero Hero { get; }
   public int CurrentWave { get; private set; } = CombatConstants.DEFAULT_WAVE;
@@ -23,10 +26,11 @@ public class CombatSession
     CurrentState = CombatConstants.INITIAL_STATE;
   }
 
-  public void SetEnemies(IEnumerable<Enemy> enemies)
+
+  public void SetEnemies()
   {
     _enemies.Clear();
-    _enemies.AddRange(enemies);
+    _enemies.AddRange(_enemyFactory.Create(EnemyType.Goblin));
   }
 
   public void Start()
