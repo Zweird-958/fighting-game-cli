@@ -1,19 +1,27 @@
+using FightingGameCLI.Domain.ValueObjects;
+
 namespace FightingGameCLI.Domain.Entitites;
 
 public class Character
 {
-  private readonly int MINIMUM_HEALTH = 0;
 
   public string Name { get; }
   public int MaxHealth { get; }
   public int Health { get; private set; }
+  public int AttackPoints { get; protected set; }
+  public int HealCharges { get; set; } = CharacterConstants.DEFAULT_HEAL_CHARGES;
+  public int HealAmount { get; } = CharacterConstants.DEFAULT_HEAL_AMOUNT;
+  public bool IsAlive => Health > CharacterConstants.MINIMUM_HEALTH;
+  public bool IsHealable => HealCharges > CharacterConstants.MINIMUM_HEAL_CHARGES;
 
 
-  protected Character(string name, int health)
+  protected Character(string name, int health, int attackPoints)
   {
     Name = name;
     MaxHealth = health;
     Health = health;
+    AttackPoints = attackPoints;
+
   }
 
   private void TakeDamage(int damage)
@@ -21,9 +29,9 @@ public class Character
     Health -= damage;
   }
 
-  protected void Heal(int heal)
+  public void Heal()
   {
-    Health += heal;
+    Health += HealAmount;
 
     if (Health > MaxHealth)
     {
@@ -31,13 +39,8 @@ public class Character
     }
   }
 
-  protected static void Attack(Character target, int damage)
+  public void Attack(Character target)
   {
-    target.TakeDamage(damage);
-  }
-
-  protected bool IsAlive()
-  {
-    return Health > MINIMUM_HEALTH;
+    target.TakeDamage(AttackPoints);
   }
 }

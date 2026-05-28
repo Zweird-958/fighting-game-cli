@@ -1,5 +1,6 @@
 namespace FightingGameCLI.Application.Classes;
 
+using FightingGameCLI.Domain.Entitites;
 using FightingGameCLI.Domain.Interfaces;
 
 public class Mage : IHero
@@ -9,7 +10,7 @@ public class Mage : IHero
   public int AttackPoints => 12;
   public int SkillCooldown => 3;
 
-  public void UseSkill()
+  public void UseSkill(Enemy target)
   {
     Console.WriteLine("	Éclair — dégâts magiques fixes + ignore 50 % de l’armure ennemie, cooldown 3 tours");
   }
