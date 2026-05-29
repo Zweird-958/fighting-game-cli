@@ -38,16 +38,6 @@ public class CombatSession
     CurrentState.Execute(this);
   }
 
-  public void ExecuteCurrentState()
-  {
-    if (IsFinished)
-    {
-      return;
-    }
-
-    CurrentState.Execute(this);
-  }
-
   public void ChangeState(ICombatState state)
   {
     CurrentState = state;
